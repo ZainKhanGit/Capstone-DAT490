@@ -12,7 +12,7 @@ Team repository: <https://github.com/ZainKhanGit/Capstone-DAT490>
 4. Run `python src/run_pipeline.py` to rebuild the cleaned analysis files.
 5. Run `python src/make_method_results.py` to estimate the event study, exposure models, prediction models, and clustering diagnostics (about 25 minutes).
 6. Run `python src/robustness_event_studies.py` (flag-free and rent event studies) and `python src/hub_robustness.py` (employment-hub distance).
-7. Run `python src/make_figures.py`, `python src/make_method_figures.py`, and `python src/make_two_center_compact.py` to rebuild the visualizations.
+7. Set `PAPER_FIGS` to `1` when running `python src/make_figures.py` and `python src/make_method_figures.py` to use the final paper's figure style. Run `python src/make_two_center_compact.py` to rebuild the appendix figure.
 8. Run `python src/audit_checks.py`, then `python report/make_tables.py`, `python report/make_method_tables.py`, and `python src/make_hub_tables.py` to rebuild the LaTeX tables.
 9. Run `python src/check_final_paper.py` to verify the reported estimates, sample sizes, and diagnostic results it checks against the saved outputs.
 10. To build the final PDF, run `xelatex Team10_Final_Paper.tex` twice from the `report/` directory. The committed figures and tables also support a build without refitting any models.

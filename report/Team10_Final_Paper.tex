@@ -4,7 +4,9 @@
 \usepackage[section]{placeins}
 \usepackage{array}
 \usepackage[nobottomtitles]{titlesec}
+\renewcommand{\bottomtitlespace}{0.07\textheight}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{xcolor}
 \usepackage{amsmath}
 \usepackage{lmodern}
@@ -14,28 +16,30 @@
 \usepackage{enumitem}
 \usepackage{url}
 \usepackage[numbers,sort]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, citecolor=blue!55!black, linkcolor=blue!55!black, urlcolor=blue!55!black}
 
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.8}
-\renewcommand{\textfraction}{0.08}
-\renewcommand{\floatpagefraction}{0.85}
-\setcounter{topnumber}{3}
-\setcounter{bottomnumber}{2}
-\setcounter{totalnumber}{5}
-\setlength{\parindent}{1.3em}
+% Spacing: standard article spacing for text and headings, with consistent room around floats.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\parindent}{1.5em}
 \setlength{\parskip}{0pt}
 \setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
-\setlength{\floatsep}{10pt plus 2pt minus 2pt}
-\setlength{\intextsep}{10pt plus 2pt minus 2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
 \setlength{\emergencystretch}{2em}
-\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
-\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.7em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.65em}{}
-\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{5pt plus 1pt minus 1pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt minus 1pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\setlist{itemsep=1pt,topsep=4pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
 \graphicspath{{figures/}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 
@@ -43,11 +47,18 @@
 \newcounter{fignum}
 \newcounter{tabnum}
 \newcommand{\figcore}[5]{%
-  \includegraphics[width=#1\linewidth]{#2}\par\vspace{3pt}
+  \includegraphics[width=#1\linewidth]{#2}\par\vspace{4pt}
   \refstepcounter{fignum}\label{#3}%
   {\small\raggedright\textbf{Figure \thefignum.} #4\par\vspace{1pt}
   \footnotesize\textit{Source:} #5\par}}
 \newcommand{\fig}[5]{\begin{figure}[!htbp]\centering\figcore{#1}{#2}{#3}{#4}{#5}\end{figure}}
+\newcommand{\tabHere}[3]{%
+  \begin{table}[H]\centering
+  \refstepcounter{tabnum}\label{#2}%
+  {\small\raggedright\textbf{Table \thetabnum.} #3\par}\vspace{4pt}
+  \input{tables/#1}
+  \end{table}}
+\newcommand{\figHere}[5]{\begin{figure}[H]\centering\figcore{#1}{#2}{#3}{#4}{#5}\end{figure}}
 \newcommand{\tab}[3]{%
   \begin{table}[!htbp]\centering
   \refstepcounter{tabnum}\label{#2}%
@@ -77,8 +88,8 @@ American Community Survey (ACS) characteristics for 1,082 ZIP codes. We estimate
 block-bootstrap intervals, relate growth to pre-pandemic work-from-home share, test prediction models on metros they have not
 seen, and cluster monthly price paths. Pooled across the eight metros, a ZIP code 10 miles farther from the center gained about
 1.15 percent more between December 2019 and December 2025. Atlanta accounts for much of that result: without it, the estimate is
-0.09 percent and its interval includes zero. Measuring distance to the nearest employment hub instead of city hall preserves the overall
-pattern, although the pooled 2025 estimate becomes less precise. Work-from-home share has no stable relationship with later growth once income, housing, prior growth, and spatial
+0.09 percent and its interval includes zero. With distance measured to the nearest employment hub instead of city hall, the pooled 2025
+estimate barely changes (1.09 percent), its interval now includes zero, and Atlanta still shifts clearly outward. Work-from-home share has no stable relationship with later growth once income, housing, prior growth, and spatial
 dependence are considered. Models using all nine features reduce squared prediction error in held-out metros by only 10 to 25
 percent relative to predicting the training-set mean. Price paths form a
 continuum rather than distinct groups. The evidence points to a lasting outward shift in some metros, not a uniform Sun Belt
@@ -154,8 +165,8 @@ comparable ZIP codes?
 \item What price-path groups emerge from 2018-2025, and what characteristics distinguish them?
 \end{enumerate}
 
-\noindent Outer ZIP codes can appreciate without remote workers moving in, and a clustering algorithm can produce groups even
-when price paths form a continuum. Table~\ref{tab:rqsummary} summarizes the expectations, tests, and findings for each question.
+\noindent Outer ZIP codes can appreciate without remote workers moving in, and a clustering algorithm can produce groups even when
+price paths form a continuum. Table~\ref{tab:rqsummary} summarizes the expectations, tests, and findings for each question.
 
 \begin{table}[!htbp]\centering
 \refstepcounter{tabnum}\label{tab:rqsummary}
@@ -188,8 +199,7 @@ figures and tables and check key numbers against the saved outputs (Appendix~\re
 
 \subsection{Key terms and measures}
 
-\begin{description}[leftmargin=1.3em,labelindent=0pt,itemsep=2pt,font=\normalfont\bfseries,
-  before={\interlinepenalty=10000}]
+\begin{description}[leftmargin=1.3em,labelindent=0pt,itemsep=2pt,font=\normalfont\bfseries]
 \item[Home value.] The Zillow Home Value Index (ZHVI) estimates the typical mid-tier home value.
 \item[Rent.] The Zillow Observed Rent Index (ZORI) measures typical advertised rent for fewer ZIP codes.
 \item[ZIP code.] Census ZIP Code Tabulation Areas (ZCTAs) approximate the postal ZIP codes used for housing data.
@@ -298,8 +308,8 @@ permutations measures remaining spatial dependence in growth and in model residu
 
 \subsection{Prediction}
 
-Prediction models ask whether WFH share adds information about each ZIP code's annualized growth relative to its metro's
-median. We compare ridge, lasso, random forest, and gradient boosting \cite{hoerl1970ridge,tibshirani1996,breiman2,friedman2001,sklearn}
+Prediction models estimate how much faster or slower each ZIP code grew than its metro's median and ask whether WFH share improves
+those predictions. We compare ridge, lasso, random forest, and gradient boosting \cite{hoerl1970ridge,tibshirani1996,breiman2,friedman2001,sklearn}
 with nested feature sets: (A) place and housing; (B) adding income and management-professional occupation share; (C) adding WFH
 share; and (D) adding pre-2020 growth. The full set has nine features. Random splits put neighboring ZIP codes on both sides and
 overstate accuracy, so the primary evaluation holds out one metro at a time, trains on the other seven, and tunes hyperparameters
@@ -318,20 +328,17 @@ clear minimum would mean that any number of clusters is a descriptive convenienc
 \subsection{Robustness checks}
 \label{sec:robustmethods}
 
-Four checks test whether the gradient results depend on data or design choices. \textit{Flag-free sample:} the event study is
-re-estimated after dropping every ZIP code with any quality flag. \textit{Rent comparison:} the event study is estimated for log
+Four checks test whether the gradient results depend on data or design choices. \textbf{Flag-free sample:} the event study is
+re-estimated after dropping every ZIP code with any quality flag. \textbf{Rent comparison:} the event study is estimated for log
 price, log rent, and their difference on the ZIP codes with both series at every December endpoint, because rents do not depend on
-mortgage financing. \textit{Two centers:} in Dallas-Fort Worth and Tampa-St. Petersburg, exploratory slopes are measured from each
+mortgage financing. \textbf{Two centers:} in Dallas-Fort Worth and Tampa-St. Petersburg, exploratory slopes are measured from each
 city hall separately and from the nearer one.
-\textit{Employment hubs.} In polycentric metros, city hall is a weak proxy for access to jobs, so we re-estimate the event study with
+\textbf{Employment hubs.} In polycentric metros, city hall is a weak proxy for access to jobs, so we re-estimate the event study with
 distance to the nearest of several employment hubs: the named city hall or halls plus one to four major employment districts per metro, such as
 Perimeter Center and Cumberland in Atlanta, Las Colinas and Legacy West in Dallas-Fort Worth, and Tempe, Chandler, and the
 Scottsdale Airpark in Phoenix (Table~\ref{tab:hublist}). The sample, fixed effects, and bootstrap are unchanged.
 
-\tab{t_hub_list}{tab:hublist}{Employment hubs added to the named city halls. Hubs are the largest office and employment
-districts named in public sources; each is represented by one published point, such as a district center, university, airport,
-transit station, shopping center, or city center. Coordinates and sources are in \texttt{data/reference/employment\_hubs.csv}.
-Dallas-Fort Worth and Tampa-St. Petersburg also keep both city halls.}
+
 
 
 \FloatBarrier
@@ -349,24 +356,28 @@ Dallas, and Las Vegas show little linear change. Phoenix moves the opposite way 
 shrinks when flagged outer ZIP codes are removed. Nashville's outer advantage begins before 2020. Appendix~\ref{app:metros} shows the full level and growth plots for
 Atlanta, Nashville, Phoenix, and Tampa.
 
-\fig{.86}{2_2_slope_summary}{fig:slopes}{Linear distance slopes by metro for home-value levels (left) and annualized growth (right),
+\figHere{.74}{2_2_slope_summary}{fig:slopes}{Linear distance slopes by metro for home-value levels (left) and annualized growth (right),
 with the two alternate-center checks listed last. Positive growth slopes mean ZIP codes farther from the center appreciated
 faster.}{\zhvi{} and \geo.}
+
+Figure~\ref{fig:paths} tracks each distance band relative to its own metro. The clearest separation is in Atlanta, where the median
+ZIP code within 10 miles of city hall fell from 100 to 83 relative to the metro between December 2019 and December 2025, while the
+band beyond 30 miles rose to 105.
+
+\begin{figure}[H]\centering
+\figcore{.68}{2_5b_relative_paths}{fig:paths}{Monthly home values by distance band, relative to each metro's monthly median and
+indexed to December 2019. Bands run from the lightest (inner) to the darkest (outer) line.}{\zhvi{} and \geo.}
+\end{figure}
 
 The value maps show why a single radial distance is imperfect (Figure~\ref{fig:valuemaps}). Expensive ZIP codes form directional corridors rather than rings in
 Atlanta, Austin, Charlotte, and Nashville; Dallas and Tampa have two visible centers; and Phoenix follows a long east-west footprint.
 Two ZIP codes at the same distance can therefore have very different values. Every metro shows strong appreciation in 2020-2022 and
 a much weaker, sometimes negative, 2023-2025 period. That common slowdown is why the event study removes each metro's annual path
-before estimating gradients. Figure~\ref{fig:paths} tracks each distance band relative to its own metro. The clearest separation is
-in Atlanta, where the median ZIP code within 10 miles of city hall fell from 100 to 83 relative to the metro between December 2019
-and December 2025 while the band beyond 30 miles rose to 105.
+before estimating gradients.
 
 \begin{figure}[!htbp]\centering
-\figcore{.70}{2_3b_level_quintile_maps}{fig:valuemaps}{December 2019 home values grouped into fifths within each metro. Expensive ZIP
-codes form directional corridors and second centers more often than rings around city hall.}{\zhvi{} and \geo.}
-\vspace{8pt}
-\figcore{.70}{2_5b_relative_paths}{fig:paths}{Monthly home values by distance band, relative to each metro's monthly median and
-indexed to December 2019. Bands run from the lightest (inner) to the darkest (outer) line.}{\zhvi{} and \geo.}
+\figcore{.66}{2_3b_level_quintile_maps}{fig:valuemaps}{December 2019 home values grouped into fifths within each metro; stars mark city halls. Expensive
+ZIP codes form directional corridors and second centers more often than rings around city hall.}{\zhvi{} and \geo.}
 \end{figure}
 
 \FloatBarrier
@@ -382,13 +393,11 @@ pre-trend makes the timing hard to attribute. Tampa holds its 2022 gain without 
 Las Vegas finish near zero. For the 2022 coefficients, spatial intervals are 1.1 to 3.0 times as wide as ordinary intervals,
 which removes several apparently precise findings (Figure~\ref{fig:event}).
 
-\tab{t_m_event_post}{tab:event}{Event-study coefficients for 2022 and 2025 and their change, in percent per 10 miles relative to
+\tabHere{t_m_event_post}{tab:event}{Event-study coefficients for 2022 and 2025 and their change, in percent per 10 miles relative to
 December 2019. Intervals are 95\% spatial block-bootstrap intervals. The excluding-Atlanta row re-estimates the model on the other
 seven metros.}
 
-\fig{.9}{m_1_event_study}{fig:event}{Event-study coefficients relative to December 2019. Each point is the additional percentage gain
-for a ZIP code 10 miles farther out; blue bands are 95\% spatial block-bootstrap intervals and orange dashes are ordinary intervals.
-Vertical scales differ across panels.}{\zhvi{} and \geo.}
+
 
 The pre-period coefficients weaken any reading of 2020 as a clean break. The pooled 2018 coefficient is $-$0.44 [$-$0.68,
 $-$0.15], about the same size as the $+$0.44 coefficient in 2020, so the gradient was already moving outward between 2018 and
@@ -396,8 +405,12 @@ $-$0.15], about the same size as the $+$0.44 coefficient in 2020, so the gradien
 (Table~\ref{tab:eventpre}). Because the model does not estimate a trend-adjusted counterfactual, the event study describes changing
 gradients rather than estimating a causal effect of the pandemic or of remote work.
 
-\tab{t_m_event_pre}{tab:eventpre}{Pre-period and early post-period event-study coefficients with 95\% spatial block-bootstrap
+\tabHere{t_m_event_pre}{tab:eventpre}{Pre-period and early post-period event-study coefficients with 95\% spatial block-bootstrap
 intervals.}
+
+\fig{.68}{m_1_event_study}{fig:event}{Event-study coefficients relative to December 2019. Each point is the additional percentage gain
+for a ZIP code 10 miles farther out; blue bands are 95\% spatial block-bootstrap intervals and orange dashes are ordinary intervals.
+Shading marks 2020-2022, and vertical scales differ across panels.}{\zhvi{} and \geo.}
 
 
 
@@ -410,19 +423,22 @@ complete controls are $+$0.26 and $-$0.32 (Table~\ref{tab:exposure}). WFH share 
 (0.66), initial home value (0.74), and pre-2020 growth ($-$0.58), each of which has its own relationship with later growth.
 Figure~\ref{fig:confounds} shows the first of these relationships and the weak link between WFH share and distance. Variance-inflation diagnostics stay below conventional warning levels, so the reversal is not a numerical artifact.
 
-\tab{t_m_mixed}{tab:exposure}{WFH coefficients per five percentage points of 2015-2019 WFH share. The spatial-bootstrap column is
-the primary BCa interval; the other approaches do not fully correct for spatial dependence.}
 
-The BCa spatial intervals exclude zero in all four controlled comparisons. The symmetric and basic intervals include zero in
-the early period, as does the basic interval in the late period. The county mixed model gives a smaller late coefficient
-($-$0.15 rather than $-$0.35). Its late interval with pre-2020 growth, [$-$0.26, $+$0.02], includes zero.
+
+The BCa spatial intervals exclude zero in all four controlled comparisons. The symmetric and basic intervals include zero in the
+early period, as does the basic interval in the late period. The county mixed model gives a smaller late coefficient ($-$0.15
+rather than $-$0.35). Its late interval with pre-2020 growth, [$-$0.26, $+$0.02], includes zero.
+
+\tabHere{t_m_mixed}{tab:exposure}{WFH coefficients per five percentage points of 2015-2019 WFH share. The spatial-bootstrap column is
+the primary BCa interval; the other approaches do not fully correct for spatial dependence.}
 
 Moran's $I$ is 0.42-0.47 for metro-demeaned growth and 0.35-0.37 for residuals, each with the
 minimum permutation $p$-value of 0.001, so the controls leave substantial spatial pattern. We read the exposure analysis as evidence
 of confounding, not as evidence that remote work raised or lowered a ZIP code's price growth.
 
-\fig{.96}{2_4c_exposure_confounds}{fig:confounds}{WFH share minus its metro median, plotted against the log ratio of household income
-to its metro median (left) and miles from city hall (right).}{\acs.}
+\fig{.96}{2_4c_exposure_confounds}{fig:confounds}{WFH share minus its metro median, plotted against the log ratio of household
+income to its metro median (left) and miles from city hall (right). Solid lines are linear fits, dashed lines are smooth (LOWESS)
+fits, and hollow diamonds mark ZIP codes with an unreliable WFH estimate.}{\acs.}
 
 \FloatBarrier
 \subsection{Out-of-metro prediction}
@@ -438,11 +454,11 @@ therefore receives no stable explanatory or predictive support.
 \tab{t_m_cv}{tab:cv}{Prediction scores with all nine features. RMSE and MAE are in percentage points of annual metro-relative
 growth.}
 
-\fig{.86}{m_2_ml_scores}{fig:ml}{Prediction scores under held-out-metro and random-split validation (top) and held-out $R^2$ as
+\fig{.76}{m_2_ml_scores}{fig:ml}{Prediction scores under held-out-metro and random-split validation (top) and held-out $R^2$ as
 feature sets A through D are added (bottom). The gap between validation designs shows how much random splits overstate geographic
 transfer.}{\zhvi{} and \acs.}
 
-\fig{.80}{m_3_importance}{fig:importance}{Random-forest permutation importance in held-out metros: the increase in mean squared
+\fig{.70}{m_3_importance}{fig:importance}{Random-forest permutation importance in held-out metros: the increase in mean squared
 error when each feature is shuffled. Points are the eight-metro mean and lines the range; values near zero mean little predictive
 contribution.}{\zhvi{} and \acs.}
 
@@ -479,7 +495,7 @@ pooled 2025 coefficient rises to $+$1.81 [$+$0.57, $+$2.76], but the 2022-2025 c
 codes. The check therefore supports the pooled 2025 level and the Atlanta result, leaves the post-2022 pooled change uncertain, and shows
 that individual metro conclusions can depend on peripheral observations.
 
-\fig{.86}{2_6a_flag_free}{fig:flagfree}{Exploratory distance gradients for the full sample and the flag-free sample, by period.
+\figHere{.86}{2_6a_flag_free}{fig:flagfree}{Exploratory distance gradients for the full sample and the flag-free sample, by period.
 Points that move between the two samples identify metro results that depend on flagged outer ZIP codes.}{\zhvi{} and \acs.}
 
 The formal rent check uses the 403 ZIP codes with price and rent observations at every December endpoint. Only 22 of them are at least 30
@@ -487,7 +503,6 @@ miles from the center, compared with 271 in the full price sample. In 2020, the 
 price gradient is $-$0.27 [$-$0.78, $+$0.21], consistent with the faster early rent response found by Gupta and coauthors
 \cite{gupta2022flattening}. The price-to-rent coefficient reaches $+$1.80 [$+$0.91, $+$2.52] in 2022, but its change from 2022 to
 2025 is only $+$0.17 [$-$1.35, $+$1.89]. The late change is therefore uncertain, and the design cannot isolate the role of mortgage rates.
-
 Figure~\ref{fig:rent} shows exploratory growth slopes for a larger balanced sample of 478 ZIP codes.
 
 
@@ -499,8 +514,8 @@ Petersburg the later slope is $+$0.07 [$-$0.26, $+$0.39]. The apparent Tampa rev
 metros measured from each center.
 
 \fig{.82}{2_6c_rent_vs_price}{fig:rent}{Exploratory price and rent growth slopes for the 478 ZIP codes with both series in
-each growth period (the formal event-study check uses the 403 with both series at every December endpoint). Rent coverage is
-thinner and more central than price coverage.}{Zillow Research (ZHVI and ZORI) and \geo.}
+each growth period (the formal event-study check uses the 403 with both series at every December endpoint). Price slopes are in
+blue (top) and rent slopes in orange (bottom); rent coverage is thinner and more central than price coverage.}{Zillow Research (ZHVI and ZORI) and \geo.}
 
 \FloatBarrier
 \subsection{Distance to employment hubs}
@@ -517,6 +532,11 @@ results rest on outer ZIP codes. Nashville keeps
 both its late increase and its pre-trend. A multi-center geometry does not reveal a broader Sun Belt Donut Effect hidden by the
 city-hall measure; it is a stricter test that leaves the mixed result intact. Because the hubs are named districts rather than
 centers identified from job counts, this check complements rather than replaces a job-density measure.
+
+\tab{t_hub_list}{tab:hublist}{Employment hubs added to the named city halls. Hubs are the largest office and employment
+districts named in public sources; each is represented by one published point, such as a district center, university, airport,
+transit station, shopping center, or city center. Coordinates and sources are in \texttt{data/reference/employment\_hubs.csv}.
+Dallas-Fort Worth and Tampa-St. Petersburg also keep both city halls.}
 
 \tab{t_hub}{tab:hub}{Event-study coefficients with distance to the nearer city hall (from Table~\ref{tab:event}) and to the nearest
 employment hub. ``Centers'' counts the city halls and hubs in each metro. Intervals are 95\% spatial block-bootstrap intervals for
@@ -584,6 +604,7 @@ return-to-office periods.
 \item Add large, dense, more monocentric metros for comparison.
 \end{enumerate}
 
+\clearpage
 \section{Conclusions}
 \label{sec:conclusion}
 

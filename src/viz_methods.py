@@ -29,6 +29,9 @@ def event_study_figure(tab: pd.DataFrame):
         ax.tick_params(labelsize=fs(9.5))
     for ax in axes[:, 0]:
         ax.set_ylabel("% per 10 mi out")
+    if viz.PAPER:
+        fig.subplots_adjust(hspace=0.62, wspace=0.28, top=0.93, bottom=0.07, left=0.075, right=0.985)
+        return fig
     fig.subplots_adjust(hspace=0.62, wspace=0.28, top=0.815, bottom=0.07, left=0.075, right=0.985)
     fig.text(0.075, 0.992, "Gradient coefficient by year, relative to December 2019", ha="left", va="top", fontsize=viz.FS["sup"], fontweight="bold")
     fig.text(0.075, 0.9, "Blue band: spatial block-bootstrap 95% interval. Orange dashes: ordinary interval that treats ZIPs as independent.\n"
@@ -76,9 +79,10 @@ def ml_figure(scores: pd.DataFrame):
         viz._heading(ax, lab, "Adding features, in order")
         if j == 1:
             ax.legend(loc="upper right", frameon=False, fontsize=fs(9.5))
-    fig.suptitle("Random splits overstate how well the models transfer", x=0.012, y=0.995,
-                 ha="left", fontsize=viz.FS["sup"], fontweight="bold")
-    fig.subplots_adjust(hspace=0.95, wspace=0.6, top=0.88, bottom=0.12, left=0.19, right=0.975)
+    if not viz.PAPER:
+        fig.suptitle("Random splits overstate how well the models transfer", x=0.012, y=0.995,
+                     ha="left", fontsize=viz.FS["sup"], fontweight="bold")
+    fig.subplots_adjust(hspace=0.95, wspace=0.6, top=0.93 if viz.PAPER else 0.88, bottom=0.12, left=0.19, right=0.975)
     return fig
 
 
@@ -117,11 +121,12 @@ def importance_figure(imp: dict):
         viz._heading(ax, lab, "Point = mean; line = range")
         if j == 1:
             ax.tick_params(axis="y", left=False, labelleft=False)
-    fig.suptitle("Work-from-home share adds little predictive value", x=0.012, y=0.995,
-                 ha="left", fontsize=viz.FS["sup"], fontweight="bold")
+    if not viz.PAPER:
+        fig.suptitle("Work-from-home share adds little predictive value", x=0.012, y=0.995,
+                     ha="left", fontsize=viz.FS["sup"], fontweight="bold")
     fig.text(0.33, 0.02, "* Centered within metro. Random forest scored on held-out metros.",
              ha="left", fontsize=fs(9.5), color=INK["secondary"])
-    fig.subplots_adjust(wspace=0.18, top=0.80, bottom=0.16, left=0.30, right=0.985)
+    fig.subplots_adjust(wspace=0.18, top=0.86 if viz.PAPER else 0.80, bottom=0.16, left=0.30, right=0.985)
     return fig
 
 

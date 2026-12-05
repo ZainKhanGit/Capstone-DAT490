@@ -165,3 +165,22 @@ for _f in OUT.glob("t_m_*.tex"):
     _t = _re.sub(r"& (?!(?:19|20)\d\d )(\d)(\d{3}) &", r"& \1,\2 &", _t)   # ZIP counts, never years
     _t = _t.replace(r"\shortstack[r]{2025 minus\\2022}", "Change, 2022-25")
     _f.write_text(_t)
+
+# ---- event-study tables for the final paper: year headers spanning estimate and interval, grouped rows, more air
+def _event_layout(name, years, last_label=None, pooled_rows=1, sep="4pt"):
+    f = OUT / name
+    t = f.read_text().splitlines()
+    t[0] = r"\footnotesize\setlength{\tabcolsep}{" + sep + r"}\renewcommand{\arraystretch}{1.18}"
+    labels = [str(y) for y in years] + ([last_label] if last_label else [])
+    top = " & ".join(["", ""] + [r"\multicolumn{2}{c}{" + l + "}" for l in labels]) + r" \\"
+    rules = "".join(r"\cmidrule(lr){%d-%d}" % (3 + 2 * i, 4 + 2 * i) for i in range(len(labels)))
+    sub = " & ".join(["Scope", "ZIPs"] + ["Est.", "95\\% interval"] * len(labels)) + r" \\"
+    hi = next(i for i, l in enumerate(t) if l.startswith("Scope &"))
+    t[hi:hi + 1] = [top, rules, sub]
+    mid = next(i for i, l in enumerate(t) if l.strip() == r"\midrule")
+    t.insert(mid + 1 + pooled_rows, r"\midrule")
+    f.write_text("\n".join(t) + "\n")
+
+
+_event_layout("t_m_event_post.tex", [2022, 2025], "Change, 2022-25", pooled_rows=2, sep="4pt")
+_event_layout("t_m_event_pre.tex", [2017, 2018, 2020, 2021], pooled_rows=1, sep="2.6pt")

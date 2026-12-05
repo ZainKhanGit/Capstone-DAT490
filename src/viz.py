@@ -6,6 +6,7 @@ sequential blue ramp for the fit). Rules applied: thin marks, hairline recessive
 
 Import from a notebook with:  sys.path.insert(0, str(ROOT / "src")); import viz
 """
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -181,9 +182,15 @@ def _heading(ax, title, sub="", lines=None):
                     ha="left", va="bottom", fontsize=FS["sub"], color=INK["secondary"], linespacing=1.3)
 
 
+PAPER = os.environ.get("PAPER_FIGS") == "1"   # figures for the final paper: no in-figure title or note (the caption carries them)
+
+
 def _note(fig, text, y=None):
     """Grey explanatory note under the title. Returns (and remembers) the figure-fraction y where the note ends, so the
     panels can start directly below it."""
+    if PAPER:
+        fig._note_bottom = 0.995
+        return fig._note_bottom
     w, h = fig.get_size_inches()
     if y is None:
         y = 1 - (FS["sup"] * 1.45 + 3) / (h * 72)
@@ -197,11 +204,13 @@ def _note(fig, text, y=None):
 def _layout(fig, bottom=0.0, **kw):
     """tight_layout with the top edge set just under the note (or the title if there is no note)."""
     w, h = fig.get_size_inches()
-    top = getattr(fig, "_note_bottom", 1 - (FS["sup"] * 1.5 + 4) / (h * 72)) - 0.006
+    top = getattr(fig, "_note_bottom", 0.995 if PAPER else 1 - (FS["sup"] * 1.5 + 4) / (h * 72)) - 0.006
     fig.tight_layout(rect=(0, bottom, 1, top), **kw)
 
 
 def _suptitle(fig, text, y=0.995):
+    if PAPER:
+        return
     fig.suptitle(text, x=0.012, y=y, ha="left", fontsize=FS["sup"], fontweight="bold")
 
 
