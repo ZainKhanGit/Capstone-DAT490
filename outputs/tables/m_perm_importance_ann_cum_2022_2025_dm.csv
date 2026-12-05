@@ -1,73 +1,73 @@
 feature,importance,held_out,target
-dist_nearest_mi,-0.24414946151883926,Phoenix,ann_cum_2022_2025_dm
-log_value_dm,1.5340837455824734,Phoenix,ann_cum_2022_2025_dm
-sfd_pct,0.012264705829453115,Phoenix,ann_cum_2022_2025_dm
-mf20_pct,-0.08357339185105053,Phoenix,ann_cum_2022_2025_dm
-log_pop,-0.10226196645782397,Phoenix,ann_cum_2022_2025_dm
-log_income_dm,0.12631824153174195,Phoenix,ann_cum_2022_2025_dm
-mgmt_pct,0.06422944090109532,Phoenix,ann_cum_2022_2025_dm
-wfh_pct_dm,-0.04922988210821768,Phoenix,ann_cum_2022_2025_dm
-pre_growth_dm,0.26227975530330394,Phoenix,ann_cum_2022_2025_dm
-dist_nearest_mi,0.13374169782697204,Austin,ann_cum_2022_2025_dm
-log_value_dm,0.7258794106962327,Austin,ann_cum_2022_2025_dm
-sfd_pct,0.1983808578610322,Austin,ann_cum_2022_2025_dm
-mf20_pct,0.02721733504440684,Austin,ann_cum_2022_2025_dm
-log_pop,0.3064683146016335,Austin,ann_cum_2022_2025_dm
-log_income_dm,-0.04095623720772803,Austin,ann_cum_2022_2025_dm
-mgmt_pct,0.03471142813049797,Austin,ann_cum_2022_2025_dm
-wfh_pct_dm,0.020275087053850838,Austin,ann_cum_2022_2025_dm
-pre_growth_dm,0.021741895479633743,Austin,ann_cum_2022_2025_dm
-dist_nearest_mi,0.15470622585049218,Atlanta,ann_cum_2022_2025_dm
-log_value_dm,1.6287582118644846,Atlanta,ann_cum_2022_2025_dm
-sfd_pct,0.3203235697588479,Atlanta,ann_cum_2022_2025_dm
-mf20_pct,0.26875872105910165,Atlanta,ann_cum_2022_2025_dm
-log_pop,0.651182770378741,Atlanta,ann_cum_2022_2025_dm
-log_income_dm,-0.02026939344907346,Atlanta,ann_cum_2022_2025_dm
-mgmt_pct,-0.03177030517291639,Atlanta,ann_cum_2022_2025_dm
-wfh_pct_dm,-0.030550737229395962,Atlanta,ann_cum_2022_2025_dm
-pre_growth_dm,0.3513222256877122,Atlanta,ann_cum_2022_2025_dm
-dist_nearest_mi,-0.06656433216737279,Dallas,ann_cum_2022_2025_dm
-log_value_dm,1.1791446146812818,Dallas,ann_cum_2022_2025_dm
-sfd_pct,-0.14308538186637126,Dallas,ann_cum_2022_2025_dm
-mf20_pct,-0.11998312764600953,Dallas,ann_cum_2022_2025_dm
-log_pop,0.12610927073203043,Dallas,ann_cum_2022_2025_dm
-log_income_dm,0.2750537525490127,Dallas,ann_cum_2022_2025_dm
-mgmt_pct,0.0928322430706963,Dallas,ann_cum_2022_2025_dm
-wfh_pct_dm,0.012453888491584086,Dallas,ann_cum_2022_2025_dm
-pre_growth_dm,1.7118474290821832,Dallas,ann_cum_2022_2025_dm
-dist_nearest_mi,0.057749969260828135,Tampa,ann_cum_2022_2025_dm
-log_value_dm,0.20180329000641964,Tampa,ann_cum_2022_2025_dm
-sfd_pct,0.25601792348241387,Tampa,ann_cum_2022_2025_dm
-mf20_pct,0.018983686005036127,Tampa,ann_cum_2022_2025_dm
-log_pop,0.03978740098898541,Tampa,ann_cum_2022_2025_dm
-log_income_dm,-0.02802644744274536,Tampa,ann_cum_2022_2025_dm
-mgmt_pct,0.04713435434451023,Tampa,ann_cum_2022_2025_dm
-wfh_pct_dm,0.032940652527708635,Tampa,ann_cum_2022_2025_dm
-pre_growth_dm,0.1469496277141329,Tampa,ann_cum_2022_2025_dm
-dist_nearest_mi,-0.7579200700798775,Charlotte,ann_cum_2022_2025_dm
-log_value_dm,1.4531743518514115,Charlotte,ann_cum_2022_2025_dm
-sfd_pct,-0.06580303791154915,Charlotte,ann_cum_2022_2025_dm
-mf20_pct,-0.47385627265654645,Charlotte,ann_cum_2022_2025_dm
-log_pop,-0.5165673004634221,Charlotte,ann_cum_2022_2025_dm
-log_income_dm,-0.07464510303490735,Charlotte,ann_cum_2022_2025_dm
-mgmt_pct,0.16577759063446731,Charlotte,ann_cum_2022_2025_dm
-wfh_pct_dm,-0.07838080806832246,Charlotte,ann_cum_2022_2025_dm
-pre_growth_dm,-0.06631849154357897,Charlotte,ann_cum_2022_2025_dm
-dist_nearest_mi,0.5904084768716499,Nashville,ann_cum_2022_2025_dm
-log_value_dm,0.1570491463645527,Nashville,ann_cum_2022_2025_dm
-sfd_pct,0.19868423217551387,Nashville,ann_cum_2022_2025_dm
-mf20_pct,0.19641697116530626,Nashville,ann_cum_2022_2025_dm
-log_pop,0.48178839415491836,Nashville,ann_cum_2022_2025_dm
-log_income_dm,0.006151732346612926,Nashville,ann_cum_2022_2025_dm
-mgmt_pct,0.09218675503901133,Nashville,ann_cum_2022_2025_dm
-wfh_pct_dm,0.06895729702486149,Nashville,ann_cum_2022_2025_dm
-pre_growth_dm,-0.10038371498043115,Nashville,ann_cum_2022_2025_dm
-dist_nearest_mi,0.05489278000385896,Las Vegas,ann_cum_2022_2025_dm
-log_value_dm,0.6958007957067547,Las Vegas,ann_cum_2022_2025_dm
-sfd_pct,-0.04303157054791693,Las Vegas,ann_cum_2022_2025_dm
-mf20_pct,-0.08907014389685426,Las Vegas,ann_cum_2022_2025_dm
-log_pop,0.1327587717865314,Las Vegas,ann_cum_2022_2025_dm
-log_income_dm,-0.04238314630257811,Las Vegas,ann_cum_2022_2025_dm
-mgmt_pct,0.34317236894181746,Las Vegas,ann_cum_2022_2025_dm
-wfh_pct_dm,0.03991613001090657,Las Vegas,ann_cum_2022_2025_dm
-pre_growth_dm,0.04321096180301618,Las Vegas,ann_cum_2022_2025_dm
+dist_nearest_mi,0.1557498816729616,Atlanta,ann_cum_2022_2025_dm
+log_value_dm,1.6290399699305564,Atlanta,ann_cum_2022_2025_dm
+sfd_pct,0.3188335498355877,Atlanta,ann_cum_2022_2025_dm
+mf20_pct,0.2697201649615595,Atlanta,ann_cum_2022_2025_dm
+log_pop,0.6520695198968267,Atlanta,ann_cum_2022_2025_dm
+log_income_dm,-0.020255645484199912,Atlanta,ann_cum_2022_2025_dm
+mgmt_pct,-0.031759129692308805,Atlanta,ann_cum_2022_2025_dm
+wfh_pct_dm,-0.030530965698721158,Atlanta,ann_cum_2022_2025_dm
+pre_growth_dm,0.35203576922645397,Atlanta,ann_cum_2022_2025_dm
+dist_nearest_mi,0.13375043928872685,Austin,ann_cum_2022_2025_dm
+log_value_dm,0.7297207757025026,Austin,ann_cum_2022_2025_dm
+sfd_pct,0.19942002666694628,Austin,ann_cum_2022_2025_dm
+mf20_pct,0.02688350489709328,Austin,ann_cum_2022_2025_dm
+log_pop,0.30630220661467544,Austin,ann_cum_2022_2025_dm
+log_income_dm,-0.03956913065351366,Austin,ann_cum_2022_2025_dm
+mgmt_pct,0.03517100779404334,Austin,ann_cum_2022_2025_dm
+wfh_pct_dm,0.020647256610183008,Austin,ann_cum_2022_2025_dm
+pre_growth_dm,0.02178102380705078,Austin,ann_cum_2022_2025_dm
+dist_nearest_mi,-0.7553431847898644,Charlotte,ann_cum_2022_2025_dm
+log_value_dm,1.4541206852198507,Charlotte,ann_cum_2022_2025_dm
+sfd_pct,-0.06672030433009435,Charlotte,ann_cum_2022_2025_dm
+mf20_pct,-0.4743265285110976,Charlotte,ann_cum_2022_2025_dm
+log_pop,-0.5174576782482863,Charlotte,ann_cum_2022_2025_dm
+log_income_dm,-0.07141706303768451,Charlotte,ann_cum_2022_2025_dm
+mgmt_pct,0.1660125970208332,Charlotte,ann_cum_2022_2025_dm
+wfh_pct_dm,-0.07930859175055263,Charlotte,ann_cum_2022_2025_dm
+pre_growth_dm,-0.06228073235473639,Charlotte,ann_cum_2022_2025_dm
+dist_nearest_mi,-0.06698812289218772,Dallas,ann_cum_2022_2025_dm
+log_value_dm,1.179139812493623,Dallas,ann_cum_2022_2025_dm
+sfd_pct,-0.1425382376908158,Dallas,ann_cum_2022_2025_dm
+mf20_pct,-0.1192243449302584,Dallas,ann_cum_2022_2025_dm
+log_pop,0.12580285833559732,Dallas,ann_cum_2022_2025_dm
+log_income_dm,0.2737394323062649,Dallas,ann_cum_2022_2025_dm
+mgmt_pct,0.09152299871043393,Dallas,ann_cum_2022_2025_dm
+wfh_pct_dm,0.013010235011758464,Dallas,ann_cum_2022_2025_dm
+pre_growth_dm,1.7057985630573054,Dallas,ann_cum_2022_2025_dm
+dist_nearest_mi,0.055327209059300574,Las Vegas,ann_cum_2022_2025_dm
+log_value_dm,0.6968884925005698,Las Vegas,ann_cum_2022_2025_dm
+sfd_pct,-0.04639578377569793,Las Vegas,ann_cum_2022_2025_dm
+mf20_pct,-0.08509568083356008,Las Vegas,ann_cum_2022_2025_dm
+log_pop,0.13298213255128585,Las Vegas,ann_cum_2022_2025_dm
+log_income_dm,-0.04135215488318651,Las Vegas,ann_cum_2022_2025_dm
+mgmt_pct,0.34329205123051154,Las Vegas,ann_cum_2022_2025_dm
+wfh_pct_dm,0.03921126664316623,Las Vegas,ann_cum_2022_2025_dm
+pre_growth_dm,0.04399199108226719,Las Vegas,ann_cum_2022_2025_dm
+dist_nearest_mi,0.5902815145563121,Nashville,ann_cum_2022_2025_dm
+log_value_dm,0.1572374480834545,Nashville,ann_cum_2022_2025_dm
+sfd_pct,0.19434248978972307,Nashville,ann_cum_2022_2025_dm
+mf20_pct,0.2021712199943521,Nashville,ann_cum_2022_2025_dm
+log_pop,0.48041597838446676,Nashville,ann_cum_2022_2025_dm
+log_income_dm,0.006517496290486457,Nashville,ann_cum_2022_2025_dm
+mgmt_pct,0.09385126938526969,Nashville,ann_cum_2022_2025_dm
+wfh_pct_dm,0.06894265287612664,Nashville,ann_cum_2022_2025_dm
+pre_growth_dm,-0.10014142300051612,Nashville,ann_cum_2022_2025_dm
+dist_nearest_mi,-0.24361583127250824,Phoenix,ann_cum_2022_2025_dm
+log_value_dm,1.5343934576140335,Phoenix,ann_cum_2022_2025_dm
+sfd_pct,0.012727085601960786,Phoenix,ann_cum_2022_2025_dm
+mf20_pct,-0.08346755596193245,Phoenix,ann_cum_2022_2025_dm
+log_pop,-0.10197039087812239,Phoenix,ann_cum_2022_2025_dm
+log_income_dm,0.12663450802242568,Phoenix,ann_cum_2022_2025_dm
+mgmt_pct,0.06421080099888918,Phoenix,ann_cum_2022_2025_dm
+wfh_pct_dm,-0.049197002689629434,Phoenix,ann_cum_2022_2025_dm
+pre_growth_dm,0.2620423597544051,Phoenix,ann_cum_2022_2025_dm
+dist_nearest_mi,0.05775967887970781,Tampa,ann_cum_2022_2025_dm
+log_value_dm,0.2015841831198662,Tampa,ann_cum_2022_2025_dm
+sfd_pct,0.2591411452681701,Tampa,ann_cum_2022_2025_dm
+mf20_pct,0.019063856571413317,Tampa,ann_cum_2022_2025_dm
+log_pop,0.0397214396938451,Tampa,ann_cum_2022_2025_dm
+log_income_dm,-0.029496363034043148,Tampa,ann_cum_2022_2025_dm
+mgmt_pct,0.04702833379406348,Tampa,ann_cum_2022_2025_dm
+wfh_pct_dm,0.03295775425654064,Tampa,ann_cum_2022_2025_dm
+pre_growth_dm,0.1468145603427155,Tampa,ann_cum_2022_2025_dm

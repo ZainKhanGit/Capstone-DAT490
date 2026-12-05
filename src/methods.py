@@ -207,7 +207,10 @@ def mixed_model(xd, B=1000):
             f = f"{out} ~ {' + '.join(cols)} + C(metro_short)"
             ols = smf.ols(f, data=x).fit(cov_type="HC1")
             cl = smf.ols(f, data=x).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(x["county_id"])[0]})
-            mm = smf.mixedlm(f, data=x, groups=x["county_id"]).fit(reml=True, method="lbfgs")
+            try:
+                mm = smf.mixedlm(f, data=x, groups=x["county_id"]).fit(reml=True, method="lbfgs")
+            except np.linalg.LinAlgError:  # some scipy versions stop L-BFGS at a singular step; BFGS reaches the same optimum
+                mm = smf.mixedlm(f, data=x, groups=x["county_id"]).fit(reml=True, method="bfgs")
             icc = float(mm.cov_re.iloc[0, 0] / (mm.cov_re.iloc[0, 0] + mm.scale))
             for label, fit in [("OLS (HC1)", ols), ("OLS, clustered by county", cl), ("Mixed (county random intercept)", mm)]:
                 b, se = fit.params["wfh5"], fit.bse["wfh5"]

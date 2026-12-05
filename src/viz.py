@@ -33,8 +33,8 @@ FS = {k: round(v * 1.12, 2) for k, v in FS.items()}   # same scale as TEXT_SCALE
 # period -> (start December, end December, years, column title)
 GROWTH = {
     "cum_2017_2019": (2017, 2019, 2, "Pre-2020"),
-    "cum_2019_2022": (2019, 2022, 3, "2020-2022"),
-    "cum_2022_2025": (2022, 2025, 3, "2023-2025"),
+    "cum_2019_2022": (2019, 2022, 3, "2020–2022"),
+    "cum_2022_2025": (2022, 2025, 3, "2023–2025"),
 }
 LEVEL_DATES = [("2019-12-31", "Dec 2019"), ("2022-12-31", "Dec 2022"), ("2025-12-31", "Dec 2025")]
 
@@ -275,7 +275,7 @@ def gradient_metro(d: pd.DataFrame, metro: str, center_name: str = None, xcol="d
     center_name = center_name or CENTER_NAME[metro]
     g, dropped, n_all = _sample(d, metro)
     xmax = float(np.ceil(g[xcol].max() / 10) * 10) + 2
-    fig, axes = plt.subplots(2, 3, figsize=(FIG_W, 8.6), sharex=True)
+    fig, axes = plt.subplots(2, 3, figsize=(FIG_W, 5.4), sharex=True)
 
     lv = [f"level_{lab}" for _, lab in LEVEL_DATES]
     lo, hi = g[lv].min().min() * 0.9, g[lv].max().max() * 1.1
@@ -283,10 +283,9 @@ def gradient_metro(d: pd.DataFrame, metro: str, center_name: str = None, xcol="d
         _scatter(ax, g[xcol], g[c], C1)
         f = ols(g[xcol], np.log(g[c]))
         _lines(ax, g[xcol], g[c], f, xmax, log=True)
-        _heading(ax, lab, f"{signed(_pct_per_10mi(f['slope']))}% per 10 mi\n95% CI {signed(_pct_per_10mi(f['lo']))} "
-                          f"to {signed(_pct_per_10mi(f['hi']))}")
+        _heading(ax, lab)
         _level_axis(ax, lo, hi)
-    axes[0][0].set_ylabel("Home value (ZHVI, log scale)")
+    axes[0][0].set_ylabel("Home value")
 
     ac = [f"ann_{c}" for c in GROWTH]
     ylim = _robust_limits(g[ac].to_numpy().ravel())
@@ -296,23 +295,24 @@ def gradient_metro(d: pd.DataFrame, metro: str, center_name: str = None, xcol="d
         f = ols(g[xcol], g[c])
         _lines(ax, g[xcol], g[c], f, xmax)
         ax.axhline(0, color=INK["axis"], lw=1.0, zorder=1)
-        _heading(ax, name, f"Dec {a} \u2192 Dec {b}\n{signed(10 * f['slope'], 2)} pts/yr per 10 mi\n"
-                           f"95% CI {signed(10 * f['lo'], 2)} to {signed(10 * f['hi'], 2)}")
+        _heading(ax, name)
         ax.set_ylim(*ylim)
         _pct_axis(ax)
     axes[1][1].set_xlabel("Distance from city center (miles)")
-    axes[1][0].set_ylabel("Annualized growth in home value")
+    axes[1][0].set_ylabel("Annualized growth")
     for ax in axes.ravel():
         ax.set_xlim(0, xmax)
+        ax.tick_params(labelsize=fs(14.5))
+        ax.xaxis.label.set_size(fs(14.5))
+        ax.yaxis.label.set_size(fs(14.5))
+        ax.title.set_fontsize(fs(16))
 
     _suptitle(fig, f"{metro}: home values and growth by distance from the center")
     note = (f"Each dot is one of {len(g)} ZIP codes with data at every date ({dropped} of {n_all} left out). Distance is "
             f"measured to {center_name}. Growth is annualized so periods of different length compare.")
     if off:
         note += f" Triangles = ZIP beyond the axis range, drawn at the edge and kept in the fits ({off})."
-    _note(fig, note)
-    _legend(fig, extra=[_dot_key()])
-    _layout(fig, 0.045, h_pad=2.0, w_pad=1.0)
+    _layout(fig, 0.01, h_pad=1.0, w_pad=0.7)
     return fig
 
 
@@ -384,8 +384,8 @@ def two_center(d: pd.DataFrame, metro: str, primary: str = None, second: str = N
     for r in range(3):
         for k in range(3):
             axes[r][k].set_xlabel(rows[r][1] if k == 1 else "")
-    what = "home values" if log else "growth"
-    _suptitle(fig, f"{primary}-{second}: does a second center change the {what} gradient?")
+    what = "Home-value gradient by center" if log else "Growth gradient by center"
+    _suptitle(fig, what)
     note = (f"Same {len(g)} ZIPs; only the distance changes. Dot color = the center each ZIP is nearer to "
             f"({int((g['nearest_center'] == second).sum())} of {len(g)} are nearer to {second}). Row C fits each center's ZIPs "
             "separately, line color matching the dots. Slopes are per 10 miles (% for values, points per year for growth).")

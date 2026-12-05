@@ -24,7 +24,7 @@ def event_study_figure(tab: pd.DataFrame):
         ax.plot(t["year"], t["naive_hi"], color=C2, lw=1.0, ls=(0, (4, 2)), zorder=3)
         ax.plot(t["year"], t["beta"], color=BLUE_700, lw=2.0, marker="o", markersize=5, markerfacecolor=BLUE_700,
                 markeredgecolor=INK["surface"], markeredgewidth=1.0, zorder=5)
-        viz._heading(ax, "All eight (within-metro)" if s.startswith("All") else s, f"{int(t['n'].iloc[0])} ZIPs")
+        viz._heading(ax, "All eight, pooled" if s.startswith("All") else s, f"{int(t['n'].iloc[0]):,} ZIPs")
         ax.set_xticks([2017, 2019, 2021, 2023, 2025])
         ax.tick_params(labelsize=fs(9.5))
     for ax in axes[:, 0]:
@@ -32,7 +32,7 @@ def event_study_figure(tab: pd.DataFrame):
     fig.subplots_adjust(hspace=0.62, wspace=0.28, top=0.815, bottom=0.07, left=0.075, right=0.985)
     fig.text(0.075, 0.992, "Gradient coefficient by year, relative to December 2019", ha="left", va="top", fontsize=viz.FS["sup"], fontweight="bold")
     fig.text(0.075, 0.9, "Blue band: spatial block-bootstrap 95% interval. Orange dashes: ordinary interval that treats ZIPs as independent.\n"
-             "Shaded years: 2020-22. Above zero = farther ZIPs gained more than closer ZIPs since 2019.",
+             "Shaded years: 2020–22. Above zero = farther ZIPs gained more than closer ZIPs since 2019.",
              fontsize=fs(9.5), color=INK["secondary"], va="bottom", linespacing=1.3)
     return fig
 
@@ -40,7 +40,7 @@ def event_study_figure(tab: pd.DataFrame):
 def ml_figure(scores: pd.DataFrame):
     """Top row: each model on feature set D, out-of-sample R2 for leave-one-metro-out (filled) and random 5-fold (hollow).
     Bottom row: leave-one-metro-out R2 as feature sets grow (A to D), random forest and ridge."""
-    targets = [("ann_cum_2019_2022_dm", "2020-22 growth"), ("ann_cum_2022_2025_dm", "2023-25 growth")]
+    targets = [("ann_cum_2019_2022_dm", "2020–22 growth"), ("ann_cum_2022_2025_dm", "2023–25 growth")]
     fig, axes = plt.subplots(2, 2, figsize=(FIG_W, 6.6))
     models = ["Ridge", "Lasso", "Random forest", "Gradient boosting"]
     for j, (tg, lab) in enumerate(targets):
@@ -69,33 +69,59 @@ def ml_figure(scores: pd.DataFrame):
                     markeredgecolor=INK["surface"], markeredgewidth=1.2, label=m)
         ax.axhline(0, color=INK["axis"], lw=1.0)
         ax.set_xticks(range(4))
-        ax.set_xticklabels(["A\nplace,\nhousing", "B\n+ income,\njobs", "C\n+ WFH\nshare", "D\n+ pre-\n2020 growth"], fontsize=fs(9.5))
+        ax.set_xticklabels(["A\nplace,\nhousing", "B\n+ income,\njobs", "C\n+ WFH\nshare", "D\n+ growth,\npre-2020"], fontsize=fs(9.5))
         ax.set_ylabel("R², leave one metro out")
         ax.set_ylim(-0.02, 0.34)
         ax.set_xlim(-0.35, 3.35)
         viz._heading(ax, lab, "Adding features, in order")
         if j == 1:
             ax.legend(loc="upper right", frameon=False, fontsize=fs(9.5))
-    fig.subplots_adjust(hspace=0.95, wspace=0.6, top=0.925, bottom=0.12, left=0.19, right=0.975)
+    fig.suptitle("Random splits overstate how well the models transfer", x=0.012, y=0.995,
+                 ha="left", fontsize=viz.FS["sup"], fontweight="bold")
+    fig.subplots_adjust(hspace=0.95, wspace=0.6, top=0.88, bottom=0.12, left=0.19, right=0.975)
     return fig
 
 
 def importance_figure(imp: dict):
-    """Permutation importance of the random forest on held-out metros. Bar = mean across the eight held-out metros; whiskers = range."""
-    fig, axes = plt.subplots(2, 1, figsize=(FIG_W, 6.6))
-    for ax, (lab, d) in zip(axes, imp.items()):
-        g = d.groupby("feature")["importance"].agg(["mean", "min", "max"]).sort_values("mean")
-        y = np.arange(len(g))
-        ax.barh(y, g["mean"], color=C1, height=0.62, zorder=3)
-        ax.hlines(y, g["min"], g["max"], color=INK["primary"], lw=1.1, zorder=4)
+    """Permutation importance of the random forest on held-out metros. Point = mean; line = range."""
+    summaries = {
+        lab: d.groupby("feature")["importance"].agg(["mean", "min", "max"])
+        for lab, d in imp.items()
+    }
+    combined = pd.concat({lab: g["mean"].abs() for lab, g in summaries.items()}, axis=1)
+    order = combined.max(axis=1).sort_values(ascending=False).index.tolist()
+    short_names = {
+        "dist_nearest_mi": "Distance to center",
+        "log_value_dm": "Home value (2019)*",
+        "sfd_pct": "Detached-house share",
+        "mf20_pct": "Large-building share",
+        "log_pop": "Population",
+        "log_income_dm": "Household income*",
+        "mgmt_pct": "Professional-job share",
+        "wfh_pct_dm": "Work-from-home share*",
+        "pre_growth_dm": "Pre-2020 growth*",
+    }
+
+    fig, axes = plt.subplots(1, 2, figsize=(FIG_W, 4.9), sharey=True)
+    y = np.arange(len(order))[::-1]
+    for j, (ax, (lab, g)) in enumerate(zip(axes, summaries.items())):
+        g = g.reindex(order)
+        ax.hlines(y, g["min"], g["max"], color=INK["axis"], lw=1.4, zorder=2)
+        ax.scatter(g["mean"], y, s=48, color=C1, edgecolors=INK["surface"], linewidths=1.0, zorder=3)
         ax.set_yticks(y)
-        ax.set_yticklabels([viz_names(f) for f in g.index], fontsize=fs(9.8))
+        ax.set_yticklabels([short_names[f] if f in short_names else viz_names(f) for f in order], fontsize=fs(10.5))
         ax.axvline(0, color=INK["axis"], lw=1.0)
         ax.grid(axis="y", visible=False)
         ax.grid(axis="x", visible=True)
-        ax.set_xlabel("Increase in squared error when the feature is shuffled")
-        viz._heading(ax, lab, "Random forest, scored on held-out metros")
-    fig.subplots_adjust(hspace=0.75, top=0.91, bottom=0.08, left=0.36, right=0.975)
+        ax.set_xlabel("Increase in squared error")
+        viz._heading(ax, lab, "Point = mean; line = range")
+        if j == 1:
+            ax.tick_params(axis="y", left=False, labelleft=False)
+    fig.suptitle("Work-from-home share adds little predictive value", x=0.012, y=0.995,
+                 ha="left", fontsize=viz.FS["sup"], fontweight="bold")
+    fig.text(0.33, 0.02, "* Centered within metro. Random forest scored on held-out metros.",
+             ha="left", fontsize=fs(9.5), color=INK["secondary"])
+    fig.subplots_adjust(wspace=0.18, top=0.80, bottom=0.16, left=0.30, right=0.985)
     return fig
 
 

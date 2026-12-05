@@ -99,6 +99,12 @@ Atlanta, Dallas and Las Vegas as an independent check (agreement within about 0.
 contributors, available under the Open Database License (https://www.openstreetmap.org/copyright). Living New
 Deal entry: https://livingnewdeal.org/sites/st-petersburg-city-hall-st-petersburg-fl/.
 
+## 8. Employment-hub coordinates (hand-compiled)
+
+[`data/reference/employment_hubs.csv`](../data/reference/employment_hubs.csv) records the coordinates and source labels
+for the 22 additional hubs in the final paper. `src/hub_robustness.py` combines these locations with the city halls to
+test how the event-study estimates change under a nearest-hub distance measure.
+
 ## Reference list (data sources, in the format used in the EDA)
 
 1. Zillow Group. Zillow Home Value Index (ZHVI), ZIP code, all homes, mid-tier, smoothed, seasonally adjusted. Zillow Research, data through August 2026. https://www.zillow.com/research/data/ (retrieved 6 Oct 2026).

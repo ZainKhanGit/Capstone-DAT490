@@ -1,7 +1,7 @@
 key,value
 ari_random_starts_min,0.992
-ari_bootstrap_median,0.845
-ari_bootstrap_p5,0.446
+ari_bootstrap_median,0.93
+ari_bootstrap_p5,0.436
 ari_vs_metro,0.171
 ari_vs_band,0.013
 cramers_v_metro,0.603

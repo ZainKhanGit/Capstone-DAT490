@@ -106,8 +106,8 @@ def log_check(d: pd.DataFrame):
 
 FLAG_LABELS = {
     "zhvi_incomplete": "ZHVI series incomplete",
-    "metro_col_only": "Metro column only",
-    "acs_baseline_missing": "No 2015-19 ACS row",
+    "metro_col_only": "Crosswalk mismatch",
+    "acs_baseline_missing": "No ACS 2015–19 match",
     "wfh_unreliable": "WFH share unreliable",
     "zori_missing": "No ZORI (rents)",
     "zori_incomplete": "ZORI patchy",
@@ -132,7 +132,7 @@ def flags_by_distance(flags: pd.DataFrame):
             ax.text(j, i, f"{val:.0f}%" if val >= 0.5 else "0%", ha="center", va="center", fontsize=fs(11),
                     color="white" if norm(val) > 0.45 else INK["primary"])
     ax.set_xticks(range(m.shape[1]))
-    ax.set_xticklabels([f"{c}\n(n = {k:,})" for c, k in zip(m.columns, n)])
+    ax.set_xticklabels([f"{c.replace('-', '–')}\n(n = {k:,})" for c, k in zip(m.columns, n)])
     ax.set_yticks(range(m.shape[0]))
     ax.set_yticklabels([FLAG_LABELS[i] for i in m.index])
     ax.xaxis.tick_top()
@@ -143,7 +143,7 @@ def flags_by_distance(flags: pd.DataFrame):
     ax.tick_params(length=0)
     _suptitle(fig, "Most data-quality problems are worse far from the center", y=0.99)
     _note(fig, "Share of ZIP codes in each distance band (from city hall) with each flag; darker = more. Two rows do not rise "
-          "with distance: missing 2015-19 ACS rows (few ZIPs) and patchy ZORI (outer ZIPs mostly have no ZORI at all).")
+          "with distance: missing 2015–19 ACS rows (few ZIPs) and patchy ZORI (outer ZIPs mostly have no ZORI at all).")
     _layout(fig, 0)
     return fig
 
@@ -303,7 +303,7 @@ def exposure_scatter(x: pd.DataFrame):
     fig, axes = plt.subplots(2, 3, figsize=(FIG_W, 8.3))
     rows = [("wfh_pct_dm", "_dm", "WFH share minus metro median (pp)",
              "Growth minus metro median (pts/yr)"),
-            ("wfh_pct", "", "WFH share of workers, 2015-19 (%)", "Annualized growth in home value")]
+            ("wfh_pct", "", "WFH share of workers, 2015–19 (%)", "Annualized growth in home value")]
     out = []
     for r, (xc, suf, xlabel, ylabel) in enumerate(rows):
         for ax, (col, (a, b, _, name)) in zip(axes[r], GROWTH.items()):
@@ -340,7 +340,7 @@ def exposure_scatter(x: pd.DataFrame):
                bbox_to_anchor=(0.5, 0.0))
     _suptitle(fig, "Did ZIPs with more pre-pandemic work-from-home grow differently?")
     off_total = sum(o[-1] for o in out)
-    _note(fig, f"{len(x)} ZIP codes with a 2015-19 work-from-home (WFH) share and data at every date. Top: compared with other ZIPs in "
+    _note(fig, f"{len(x):,} ZIP codes with a 2015–19 work-from-home (WFH) share and data at every date. Top: compared with other ZIPs in "
           "the same metro; bottom: metros pooled (y-axis differs by column). Slope = points per year of growth per +5 percentage "
           "points of WFH share, with 95% interval; 'Reliable' drops ZIPs with an unreliable share. Pre-2020 is a check. "
           + (f"{off_total} points off the axes are in the fits." if off_total else ""))
@@ -351,10 +351,11 @@ def exposure_scatter(x: pd.DataFrame):
 
 def exposure_confounds(x: pd.DataFrame):
     """Figure 2.4c: what the work-from-home share is tangled up with. Within-metro, vs. income and distance."""
+    x = x[x[["wfh_pct_dm", "log_income", "dist_cityhall_mi"]].notna().all(axis=1)].copy()
     fig, axes = plt.subplots(1, 2, figsize=(FIG_W, 4.3))
     xs = x["wfh_pct_dm"]
     for ax, (col, lab, title, fmt) in zip(axes, [
-            ("log_income", "Median household income, 2015-2019", "Income", True),
+            ("log_income", "Median household income, 2015–2019", "Income", True),
             ("dist_cityhall_mi", "Distance from city hall (miles)", "Distance", False)]):
         yv = x[col] - x.groupby("metro_short")[col].transform("median") if fmt else x[col]
         ok = yv.notna() & xs.notna()
@@ -374,7 +375,7 @@ def exposure_confounds(x: pd.DataFrame):
             ax.axvline(0, color=INK["axis"], lw=1.0, zorder=1)
         else:
             ax.set_xlabel("Distance from city hall (miles)")
-        viz._heading(ax, title, f"Rank correlation {signed(rho, 2)}\nn = {int(ok.sum())} ZIP codes")
+        viz._heading(ax, title, f"Rank correlation {signed(rho, 2)}\nn = {int(ok.sum()):,} ZIP codes")
     _suptitle(fig, "The exposure measure is entangled with income and place")
     _note(fig, "Within metro. Hollow diamonds = ZIPs whose work-from-home share is unreliable. Solid = linear fit, dashed = smooth fit; "
           "0.5 on the log-ratio axis is about 1.65 times the metro median income.")
@@ -390,8 +391,8 @@ EXPOSURE_VARS = [("wfh_pct", "Work-from-home share"),
                  ("dist_cityhall_mi", "Distance from city hall"),
                  ("log_level", "Home value, Dec 2019 (log)"),
                  ("ann_cum_2017_2019", "Growth, pre-2020"),
-                 ("ann_cum_2019_2022", "Growth, 2020-22"),
-                 ("ann_cum_2022_2025", "Growth, 2023-25")]
+                 ("ann_cum_2019_2022", "Growth, 2020–22"),
+                 ("ann_cum_2022_2025", "Growth, 2023–25")]
 
 
 def exposure_corr(x: pd.DataFrame):
@@ -422,14 +423,15 @@ def exposure_corr(x: pd.DataFrame):
         s.set_visible(False)
     ax.tick_params(length=0)
     _suptitle(fig, "How the exposure measure relates to everything else", y=0.99)
-    _note(fig, f"Rank correlations among {len(z)} ZIP codes within metro (each variable first converted to its percentile within "
+    _note(fig, f"Rank correlations among {len(z):,} ZIP codes within metro (each variable first converted to its percentile within "
           "its own metro). Warm = move together, cool = move apart.")
     _layout(fig, 0)
     return fig, pd.DataFrame(m, index=[l for _, l in EXPOSURE_VARS], columns=[l for _, l in EXPOSURE_VARS])
 
 
 # ============================================================================== 2.5 trajectories (SQ3, exploratory)
-BANDS = ["0-10 mi", "10-20 mi", "20-30 mi", "30+ mi"]
+BANDS = ["0-10 mi", "10-20 mi", "20-30 mi", "30+ mi"]          # must match zip_distance.csv exactly (plain hyphens)
+BAND_LABELS = [b.replace("-", "–") for b in BANDS]               # display labels
 BAND_COLORS = ["#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]   # blue steps 250/400/550/700, validated as an ordinal ramp
 CLUSTER_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]   # categorical slots 1-5, adjacent-validated
 
@@ -478,11 +480,11 @@ def trajectory_panels(P: pd.DataFrame, d: pd.DataFrame):
         ax.set_ylabel("Index (Dec 2019 = 100)")
     axes[0][0].set_xticks(pd.to_datetime(["2018-01-01", "2020-01-01", "2022-01-01", "2024-01-01"]))
     axes[0][0].xaxis.set_major_formatter(FuncFormatter(lambda v, _: str(pd.Timestamp(matplotlib_num2date(v)).year)))
-    h = [Line2D([0], [0], color=c, lw=2.4, label=b) for c, b in zip(BAND_COLORS, BANDS)]
+    h = [Line2D([0], [0], color=c, lw=2.4, label=b) for c, b in zip(BAND_COLORS, BAND_LABELS)]
     fig.legend(handles=h, loc="lower center", ncol=4, frameon=False, title="Distance from city hall (thin lines = ZIPs, thick = band median)",
                title_fontsize=fs(10.5), columnspacing=1.4)
     _suptitle(fig, "Price paths of every ZIP, by distance from the center")
-    _note(fig, f"{len(P)} ZIP codes with a complete monthly series, Jan 2018 to Dec 2025. Log scale, so equal percentage changes look equal.")
+    _note(fig, f"{len(P):,} ZIP codes with a complete monthly series, Jan 2018 to Dec 2025. Log scale, so equal percentage changes look equal.")
     _layout(fig, 0.085, h_pad=1.4, w_pad=0.6)
     return fig
 
@@ -510,7 +512,7 @@ def relative_paths(P: pd.DataFrame, d: pd.DataFrame):
         ax.set_ylabel("Index vs. metro median")
     axes[0][0].set_xticks(pd.to_datetime(["2018-01-01", "2020-01-01", "2022-01-01", "2024-01-01"]))
     axes[0][0].xaxis.set_major_formatter(FuncFormatter(lambda v, _: str(pd.Timestamp(matplotlib_num2date(v)).year)))
-    h = [Line2D([0], [0], color=c, lw=2.4, label=b) for c, b in zip(BAND_COLORS, BANDS)]
+    h = [Line2D([0], [0], color=c, lw=2.4, label=b) for c, b in zip(BAND_COLORS, BAND_LABELS)]
     fig.legend(handles=h, loc="lower center", ncol=4, frameon=False, title="Distance from city hall (band median)",
                title_fontsize=fs(10.5), columnspacing=1.4)
     _suptitle(fig, "Did outer ZIPs gain on inner ZIPs?")
@@ -566,9 +568,9 @@ def cluster_figure(P: pd.DataFrame, d: pd.DataFrame, sil: pd.Series, labels: pd.
         ax.fill_between(dates, mu - sd, mu + sd, color=col, alpha=0.13, linewidth=0)
         ax.plot(dates, mu.to_numpy(), color=col, lw=2.2, path_effects=viz.HALO, zorder=4)
         ax.text(dates[-1] + pd.Timedelta(days=40), mu.iloc[-1], f"{c + 1}", color=INK["primary"], fontsize=fs(11.5),
-                fontweight="bold", va="center")
+                fontweight="bold", va="center", clip_on=False)
     ax.axhline(100, color=INK["axis"], lw=0.9, zorder=1)
-    ax.set_xlim(dates[0], dates[-1] + pd.Timedelta(days=120))
+    ax.set_xlim(dates[0], dates[-1])                 # the data end in December 2025
     ax.set_ylabel("Price index (Dec 2019 = 100)")
     viz._heading(ax, "Average path of each group", "Line = group mean, band = ±1 standard deviation")
     h = [Line2D([0], [0], color=CLUSTER_COLORS[c], lw=2.4, label=f"Group {c + 1} (n = {int((labels == c).sum())})")
@@ -592,7 +594,7 @@ def cluster_figure(P: pd.DataFrame, d: pd.DataFrame, sil: pd.Series, labels: pd.
         s.set_visible(False)
     ax.tick_params(length=0)
     viz._heading(ax, "Metro mix of each group", "% of each group's ZIPs, by metro")
-    _suptitle(fig, f"Grouping ZIP codes by the shape of their price path ({len(P)} ZIPs)")
+    _suptitle(fig, f"Price-path groups ({len(P):,} ZIP codes)")
     _layout(fig, 0, w_pad=1.6, h_pad=1.8)
     return fig, comp
 
@@ -675,8 +677,8 @@ def robustness_figure(tab: pd.DataFrame):
          Line2D([0], [0], marker="o", color=C2, lw=1.6, markersize=7, label=f"Flag-free ZIPs ({int(n_ff):,})")]
     fig.legend(handles=h, loc="lower center", ncol=2, frameon=False, columnspacing=2.0)
     _suptitle(fig, "Does dropping flagged ZIPs change the gradient?")
-    _note(fig, "Flag-free = no incomplete ZHVI series, no Metro/crosswalk disagreement, no missing 2015-19 ACS row, and a reliable "
-          "work-from-home share. Dots = OLS slope, whiskers = 95% interval (plain OLS, probably too narrow). Top row: home value "
+    _note(fig, "Flag-free = no incomplete ZHVI series, no Metro/crosswalk disagreement, no missing 2015–19 ACS row, and a reliable "
+          "work-from-home share. Dots = OLS slope, whiskers = 95% interval (plain OLS, which understates uncertainty). Top row: home value "
           "gradient at three dates; bottom row: growth gradient in three periods.")
     _layout(fig, 0.045, h_pad=2.0, w_pad=0.8)
     return fig
@@ -688,8 +690,8 @@ def rent_vs_price(d: pd.DataFrame, zorig: pd.DataFrame):
     z = zorig[["zip", "cum_2019_2022", "cum_2022_2025"]].rename(
         columns={"cum_2019_2022": "rent_2019_2022", "cum_2022_2025": "rent_2022_2025"})
     x = d[d["balanced"]].merge(z, on="zip", how="inner")
-    spec = [("ann_cum_2019_2022", "rent_2019_2022", "2020-2022"),
-            ("ann_cum_2022_2025", "rent_2022_2025", "2023-2025")]
+    spec = [("ann_cum_2019_2022", "rent_2019_2022", "2020–2022"),
+            ("ann_cum_2022_2025", "rent_2022_2025", "2023–2025")]
     for _, rc, _ in spec:
         yrs = 3
         x[f"{rc}_ann"] = 100 * ((1 + x[rc] / 100) ** (1 / yrs) - 1)
@@ -715,7 +717,7 @@ def rent_vs_price(d: pd.DataFrame, zorig: pd.DataFrame):
     for ax in axes[1]:
         ax.set_xlabel("Distance from city hall (miles)")
     n30 = int((x["dist_cityhall_mi"] >= 30).sum())
-    _suptitle(fig, "Prices vs rents on the same ZIPs")
+    _suptitle(fig, "Prices versus rents on the same ZIP codes")
     _note(fig, f"Only the {len(x)} ZIPs with rents at both Dec 2019 and Dec 2025 (blue = prices, orange = rents; same ZIPs in both rows). "
           f"Just {n30} are 30+ miles from the center, so this is an inner and middle metro check; it says little about the outer ring. "
           "Each series is measured against its metro median.")

@@ -59,14 +59,15 @@ for m in M:
     for k, v in zip(tot, (n, c, a, o, u, col)):
         tot[k] += v
 n = tot["z"]
-rows.append([r"\textbf{All}", f"\\textbf{{{n:,}}}", f"{tot['c']:,} ({100 * tot['c'] / n:.1f}\\%)",
-             f"{tot['a']:,} ({100 * tot['a'] / n:.1f}\\%)", f"{tot['o']:,} ({100 * tot['o'] / n:.1f}\\%)",
+rows.append([r"\textbf{All}", f"\\textbf{{{n:,}}}", f"{tot['c']:,} ({100 * tot['c'] / n:.0f}\\%)",
+             f"{tot['a']:,} ({100 * tot['a'] / n:.0f}\\%)", f"{tot['o']:,} ({100 * tot['o'] / n:.0f}\\%)",
              f"{tot['u']} ({100 * tot['u'] / n:.0f}\\%)", f"{tot['col']}"])
-write("t_coverage.tex", ["Metro", "ZIPs", STACK("Complete", "ZHVI"), STACK("ACS 2015-19", "row"), STACK("Any", "ZORI"), STACK("WFH share", "unreliable"),
-                        STACK("Metro column", "only")], rows, "lrrrrrr")
+write("t_coverage.tex", ["Metro", STACK("Candidate", "ZIPs"), STACK("Complete monthly", "ZHVI, 2018--2025"), STACK("ACS 2015--19", "matched"),
+                        STACK("Any rent", "coverage"), STACK("WFH share", "unreliable"), STACK("Crosswalk", "mismatch")], rows, "lrrrrrr")
 
 # ---- Table 3: gradient slopes (OLS, 95% CI), two stacked panels
 g = pd.read_csv(T / "gradient_slopes.csv")
+g["panel"] = g["panel"].str.replace(chr(0x2013), "-")   # outputs may carry en dashes; labels here use hyphens
 panels = [("level", "Home value: \\% change per 10 miles from the center", ["Dec 2019", "Dec 2022", "Dec 2025"], 1),
           ("growth", "Annualized growth: points per year per 10 miles", ["Pre-2020", "2020-2022", "2023-2025"], 2)]
 lines = [TABLE_FONT + r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{lccc}", r"\toprule"]

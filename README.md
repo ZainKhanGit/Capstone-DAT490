@@ -9,13 +9,14 @@ See [`CODE_APPENDIX.md`](CODE_APPENDIX.md) for the reproduction sequence and a f
 
 ## Current deliverables
 
-- [`report/Team10_Rough_Draft.pdf`](report/Team10_Rough_Draft.pdf): complete capstone rough draft
-- [`report/Team10_Rough_Draft.tex`](report/Team10_Rough_Draft.tex): editable LaTeX source
+- [`report/Team10_Final_Paper.pdf`](report/Team10_Final_Paper.pdf): final capstone paper
+- [`report/Team10_Final_Paper.tex`](report/Team10_Final_Paper.tex): editable LaTeX source for the final paper
+- [`report/Team10_Rough_Draft.pdf`](report/Team10_Rough_Draft.pdf): earlier rough-draft submission
 - [`report/Team10_Methodology.pdf`](report/Team10_Methodology.pdf): earlier methodology submission
 - [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb): exploratory analysis notebook
 - [`notebooks/02_methods.ipynb`](notebooks/02_methods.ipynb): formal analysis notebook
 
-The root `main.tex` file is the original team template retained from the repository setup. The current paper is the rough-draft file in `report/`.
+The root `main.tex` file is the original team template. Build the final paper from the `report/` directory.
 
 ## Folder map
 
@@ -24,7 +25,7 @@ The root `main.tex` file is the original team template retained from the reposit
 | `src/` | The pipeline: eight numbered steps, `config.py`, and `run_pipeline.py` |
 | `notebooks/` | Exploratory and formal methods notebooks |
 | `data/raw/` | Downloaded inputs (not in git; see `docs/SOURCES.md`) |
-| `data/reference/` | Hand-compiled city-hall coordinates, with a source for each |
+| `data/reference/` | City-hall and employment-hub coordinates, with their sources |
 | `data/clean/` | Pipeline outputs (rebuilt by the pipeline) |
 | `outputs/` | Data-quality logs, saved model results, tables, and full-resolution figures |
 | `report/` | Current and prior reports, LaTeX tables, and report-ready figures |
@@ -59,27 +60,23 @@ Then open `notebooks/01_eda.ipynb` and pick the "Python 3 (capstone venv)" kerne
 
 ## Build the reports
 
-The current capstone paper is `report/Team10_Rough_Draft.pdf`, with source in `report/Team10_Rough_Draft.tex`. Figures in
-`report/figures/` are report-ready copies of the full-resolution graphics in `outputs/figures/`. To rebuild the analytical outputs:
+The final paper ships with its LaTeX tables and figures. To compile from the saved outputs without fetching data or refitting models,
+run the following from the repository root with XeLaTeX installed:
 
 ```bash
-python src/audit_checks.py
-python src/make_method_results.py
-python src/make_figures.py
-python src/make_method_figures.py
-python report/make_tables.py
-python report/make_method_tables.py
-cd report && xelatex Team10_Rough_Draft.tex && xelatex Team10_Rough_Draft.tex
+cd report
+xelatex Team10_Final_Paper.tex
+xelatex Team10_Final_Paper.tex
 ```
 
-Before submitting, `src/check_report_numbers.py` and `src/check_method_numbers.py` recompute the report's audited numerical claims.
-`docs/interpretation_audit.md` preserves the earlier EDA interpretation audit; the current rough draft supersedes its proposed wording.
+From the repository root, run `python src/check_final_paper.py` to check the final paper's reported numbers against the saved results.
+See [`CODE_APPENDIX.md`](CODE_APPENDIX.md) to rebuild the analysis, including the employment-hub, rent, and flag-free checks.
 
 ## Fonts
 
 The report is set in Latin Modern (body 10.9 pt, captions 10 pt, tables 9 pt, headings 12 to 17 pt). Figures are drawn in Latin Modern
 Roman too (read from the TinyTeX fonts, with a DejaVu Serif fallback; sizes are scaled in `src/viz.py` by `TEXT_SCALE`), so figure
-text matches the page. All tables use one size and are not scaled to fit.
+text matches the page.
 
 ## Methodology submission (second assignment)
 

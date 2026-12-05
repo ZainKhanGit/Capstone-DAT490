@@ -6,6 +6,7 @@ Writes PNGs to outputs/figures/, tables to outputs/tables/, and 1800 px JPEG cop
 report/figures/. The notebook (notebooks/01_eda.ipynb) calls the same functions; this script just runs them in one go.
 """
 import warnings
+import shutil
 from pathlib import Path
 
 import geopandas as gpd
@@ -94,8 +95,12 @@ rent.to_csv(T / "rent_vs_price_slopes.csv", index=False)
 # JPEG copies for the report
 used = [p.stem for p in F.glob("2_*.png")]
 for stem in used:
+    shutil.copyfile(F / f"{stem}.png", R / f"{stem}.png")
     im = Image.open(F / f"{stem}.png").convert("RGB")
     if im.width > 1800:
         im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
-    im.save(R / f"{stem}.jpg", quality=90, optimize=True, subsampling=0)
+    try:
+        im.save(R / f"{stem}.jpg", quality=90, optimize=True, subsampling=0)
+    except OSError:
+        pass
 print(f"{len(used)} figures written; report copies in {R}")

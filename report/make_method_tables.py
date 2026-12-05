@@ -95,11 +95,12 @@ for out in ["2020-22", "2023-25"]:
         q = m[(m["outcome"] == out) & (m["controls"] == ctrl)].set_index("model")
         h, c, mx, bs = q.loc["OLS (HC1)"], q.loc["OLS, clustered by county"], q.loc["Mixed (county random intercept)"], q.loc["OLS, spatial block bootstrap"]
         rows.append([out, "Controls" if ctrl == "controls" else "+ pre-2020", num(h["wfh_per5pp"], 2, True),
-                     num(bs["se"], 3), ci(h["lo"], h["hi"]), ci(c["lo"], c["hi"]), ci(bs["lo"], bs["hi"]),
-                     f"{num(mx['wfh_per5pp'], 2, True)} {ci(mx['lo'], mx['hi'])}"])
-write("t_m_mixed.tex", ["Outcome", "Controls", STACK("OLS", "coefficient"), STACK("Bootstrap", "SE"), STACK("Plain OLS", "(HC1)"),
-                        STACK("OLS, clustered", "by county"), STACK("OLS, spatial block", "bootstrap (BCa)"),
-                        STACK("Mixed model", "(county effect)")], rows, "llrrrrrr", pad=1.8)
+                     ci(bs["lo"], bs["hi"]), ci(c["lo"], c["hi"]),
+                     num(mx["wfh_per5pp"], 2, True), ci(mx["lo"], mx["hi"])])
+# plain OLS (HC1) intervals stay in outputs/tables/m_mixed_model.csv; they are close to the county-clustered intervals
+write("t_m_mixed.tex", ["Outcome", "Controls", STACK("OLS", "coefficient"), STACK("Spatial block", "bootstrap (BCa)"),
+                        STACK("County-clustered", "interval"), STACK("Mixed model", "coefficient"),
+                        STACK("Mixed model", "interval")], rows, "llrrrrr", pad=4)
 
 # ---- the four bootstrap intervals side by side
 rows = []
@@ -155,3 +156,13 @@ write("t_m_clusters.tex", ["$k$", STACK("Silhouette,", "k-means"), STACK("Silhou
                            STACK("Agreement (ARI)", "k-means/Ward"), STACK("Agreement (ARI)", "k-means/mix."),
                            STACK("Agreement (ARI)", "Ward/mix.")], rows, "rrrrrrr")
 print("tables written")
+
+
+# ---- final typesetting pass: year ranges as en dashes, thousands separators, consistent headers
+import re as _re
+for _f in OUT.glob("t_m_*.tex"):
+    _t = _f.read_text()
+    _t = _re.sub(r"\b((?:19|20)\d{2})-(\d{2})\b", r"\1--\2", _t)
+    _t = _re.sub(r"& (?!(?:19|20)\d\d )(\d)(\d{3}) &", r"& \1,\2 &", _t)   # ZIP counts, never years
+    _t = _t.replace(r"\shortstack[r]{2025 minus\\2022}", "Change, 2022--25")
+    _f.write_text(_t)

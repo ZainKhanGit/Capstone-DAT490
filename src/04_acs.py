@@ -122,6 +122,9 @@ def build_features(year: int) -> pd.DataFrame:
 
 
 def occupation_codes() -> pd.DataFrame:
+    cached = CLEAN / "acs_occupation_codes.csv"
+    if cached.exists():  # labels do not change; reuse them so the pipeline runs offline
+        return pd.read_csv(cached)
     v = requests.get("https://api.census.gov/data/2023/acs/acs5/groups/C24010.json", timeout=60).json()
     rows = []
     for i in range(3, 38):
