@@ -19,7 +19,7 @@ for lab, key, a, b in order:
 tex = r"""\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcrlrl}
 \toprule
- & & \multicolumn{2}{c}{2025 coefficient} & \multicolumn{2}{c}{Change, 2022--25} \\
+ & & \multicolumn{2}{c}{2025 coefficient} & \multicolumn{2}{c}{Change, 2022-25} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Scope & Centers & City hall & Nearest hub [95\% interval] & City hall & Nearest hub [95\% interval] \\
 \midrule

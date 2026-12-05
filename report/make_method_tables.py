@@ -158,11 +158,10 @@ write("t_m_clusters.tex", ["$k$", STACK("Silhouette,", "k-means"), STACK("Silhou
 print("tables written")
 
 
-# ---- final typesetting pass: year ranges as en dashes, thousands separators, consistent headers
+# ---- final typesetting pass: thousands separators and consistent headers (ranges keep plain hyphens)
 import re as _re
 for _f in OUT.glob("t_m_*.tex"):
     _t = _f.read_text()
-    _t = _re.sub(r"\b((?:19|20)\d{2})-(\d{2})\b", r"\1--\2", _t)
     _t = _re.sub(r"& (?!(?:19|20)\d\d )(\d)(\d{3}) &", r"& \1,\2 &", _t)   # ZIP counts, never years
-    _t = _t.replace(r"\shortstack[r]{2025 minus\\2022}", "Change, 2022--25")
+    _t = _t.replace(r"\shortstack[r]{2025 minus\\2022}", "Change, 2022-25")
     _f.write_text(_t)

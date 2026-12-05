@@ -61,7 +61,24 @@ def _register_latin_modern() -> str:
     return "Latin Modern Roman" if ok else "DejaVu Serif"
 
 
+def _plain_hyphens() -> None:
+    """Figure text uses plain hyphens, never en or em dashes, to match the report. Applied once, at display time only;
+    labels stored in the output tables are unchanged."""
+    from matplotlib.text import Text
+    if getattr(Text.set_text, "_plain_hyphens", False):
+        return
+    original = Text.set_text
+
+    def set_text(self, s):
+        if isinstance(s, str):
+            s = s.replace("\u2013", "-").replace("\u2014", "-")
+        return original(self, s)
+    set_text._plain_hyphens = True
+    Text.set_text = set_text
+
+
 def set_style() -> None:
+    _plain_hyphens()
     family = _register_latin_modern()
     plt.rcParams.update({
         "figure.facecolor": INK["surface"], "axes.facecolor": INK["surface"],

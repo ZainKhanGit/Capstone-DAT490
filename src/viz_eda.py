@@ -132,7 +132,7 @@ def flags_by_distance(flags: pd.DataFrame):
             ax.text(j, i, f"{val:.0f}%" if val >= 0.5 else "0%", ha="center", va="center", fontsize=fs(11),
                     color="white" if norm(val) > 0.45 else INK["primary"])
     ax.set_xticks(range(m.shape[1]))
-    ax.set_xticklabels([f"{c.replace('-', '–')}\n(n = {k:,})" for c, k in zip(m.columns, n)])
+    ax.set_xticklabels([f"{c}\n(n = {k:,})" for c, k in zip(m.columns, n)])
     ax.set_yticks(range(m.shape[0]))
     ax.set_yticklabels([FLAG_LABELS[i] for i in m.index])
     ax.xaxis.tick_top()
@@ -431,7 +431,7 @@ def exposure_corr(x: pd.DataFrame):
 
 # ============================================================================== 2.5 trajectories (SQ3, exploratory)
 BANDS = ["0-10 mi", "10-20 mi", "20-30 mi", "30+ mi"]          # must match zip_distance.csv exactly (plain hyphens)
-BAND_LABELS = [b.replace("-", "–") for b in BANDS]               # display labels
+BAND_LABELS = list(BANDS)                                         # display labels
 BAND_COLORS = ["#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]   # blue steps 250/400/550/700, validated as an ordinal ramp
 CLUSTER_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]   # categorical slots 1-5, adjacent-validated
 

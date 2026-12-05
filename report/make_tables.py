@@ -62,7 +62,7 @@ n = tot["z"]
 rows.append([r"\textbf{All}", f"\\textbf{{{n:,}}}", f"{tot['c']:,} ({100 * tot['c'] / n:.0f}\\%)",
              f"{tot['a']:,} ({100 * tot['a'] / n:.0f}\\%)", f"{tot['o']:,} ({100 * tot['o'] / n:.0f}\\%)",
              f"{tot['u']} ({100 * tot['u'] / n:.0f}\\%)", f"{tot['col']}"])
-write("t_coverage.tex", ["Metro", STACK("Candidate", "ZIPs"), STACK("Complete monthly", "ZHVI, 2018--2025"), STACK("ACS 2015--19", "matched"),
+write("t_coverage.tex", ["Metro", STACK("Candidate", "ZIPs"), STACK("Complete monthly", "ZHVI, 2018-2025"), STACK("ACS 2015-19", "matched"),
                         STACK("Any rent", "coverage"), STACK("WFH share", "unreliable"), STACK("Crosswalk", "mismatch")], rows, "lrrrrrr")
 
 # ---- Table 3: gradient slopes (OLS, 95% CI), two stacked panels
