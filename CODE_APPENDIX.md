@@ -15,7 +15,7 @@ Team repository: <https://github.com/ZainKhanGit/Capstone-DAT490>
 7. Set `PAPER_FIGS` to `1` when running `python src/make_figures.py` and `python src/make_method_figures.py` to use the final paper's figure style. Run `python src/make_two_center_compact.py` to rebuild the appendix figure.
 8. Run `python src/audit_checks.py`, then `python report/make_tables.py`, `python report/make_method_tables.py`, and `python src/make_hub_tables.py` to rebuild the LaTeX tables.
 9. Run `python src/check_final_paper.py` to verify the reported estimates, sample sizes, and diagnostic results it checks against the saved outputs.
-10. To build the final PDF, run `xelatex Team10_Final_Paper.tex` twice from the `report/` directory. The committed figures and tables also support a build without refitting any models.
+10. To build the final PDF, run `xelatex Team10_FinalPaper.tex` twice from the `report/` directory. The committed figures and tables also support a build without refitting any models.
 
 The final paper's results were produced by running steps 4 through 9 in sequence on December 5, 2026 with pandas 2.3, numpy 2.3, statsmodels 0.14, scikit-learn 1.7, and scipy 1.16. The cleaned data rebuilt from the raw files are identical to the committed versions. Tree-based model scores can differ in the second decimal place across scikit-learn versions.
 

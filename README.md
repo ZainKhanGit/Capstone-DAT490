@@ -9,8 +9,8 @@ See [`CODE_APPENDIX.md`](CODE_APPENDIX.md) for the reproduction sequence and a f
 
 ## Current deliverables
 
-- [`report/Team10_Final_Paper.pdf`](report/Team10_Final_Paper.pdf): final capstone paper
-- [`report/Team10_Final_Paper.tex`](report/Team10_Final_Paper.tex): editable LaTeX source for the final paper
+- [`report/Team10_FinalPaper.pdf`](report/Team10_FinalPaper.pdf): final capstone paper
+- [`report/Team10_FinalPaper.tex`](report/Team10_FinalPaper.tex): editable LaTeX source for the final paper
 - [`report/Team10_Rough_Draft.pdf`](report/Team10_Rough_Draft.pdf): earlier rough-draft submission
 - [`report/Team10_Methodology.pdf`](report/Team10_Methodology.pdf): earlier methodology submission
 - [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb): exploratory analysis notebook
@@ -65,8 +65,8 @@ run the following from the repository root with XeLaTeX installed:
 
 ```bash
 cd report
-xelatex Team10_Final_Paper.tex
-xelatex Team10_Final_Paper.tex
+xelatex Team10_FinalPaper.tex
+xelatex Team10_FinalPaper.tex
 ```
 
 From the repository root, run `python src/check_final_paper.py` to check the final paper's reported numbers against the saved results.

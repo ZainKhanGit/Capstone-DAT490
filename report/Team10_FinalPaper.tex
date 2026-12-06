@@ -250,11 +250,11 @@ both outcomes at every December endpoint.
 Distance is the great-circle distance from each ZCTA's Gazetteer internal point to a named city hall. Formal models use the nearer of two city halls in
 Dallas-Fort Worth and Tampa-St. Petersburg; the exploratory slopes start from the first-named city hall so the effect of adding a
 second center is visible. City hall is a reproducible convention, not a claim that every resident works downtown. Annualized growth
-is computed for 2018-2019, 2020-2022, and 2023-2025, and monthly paths are indexed to December 2019. Home values, income, and
+runs from December to December over 2017-2019 (pre-2020), 2019-2022 (2020-2022), and 2022-2025 (2023-2025), and monthly paths are indexed to December 2019. Home values, income, and
 population are right-skewed and enter models in logs or as within-metro deviations.
 
-The pipeline keeps every ZIP code and records quality flags for crosswalk mismatches, missing months, unreliable ACS estimates, and
-geographically detached outer ZIP codes. We flag rather than delete because peripheral ZIP codes are exactly where the hypothesis
+The pipeline keeps every ZIP code and records quality flags for crosswalk mismatches, incomplete or late-starting ZHVI series, missing 2015-2019 ACS
+records, and unreliable WFH estimates. We flag rather than delete because peripheral ZIP codes are exactly where the hypothesis
 predicts faster growth; removing them automatically could remove the effect under study. Section~\ref{sec:robust} reports full and
 flag-free estimates side by side.
 
@@ -526,8 +526,8 @@ about 1 to 6 miles, but it remains highly correlated with city-hall distance wit
 holds (Table~\ref{tab:hub}), with one loss of precision. The pooled 2025 coefficient is $+$1.09 rather than $+$1.15, and its
 interval now includes zero ([$-$0.06, $+$1.97] compared with [$+$0.07, $+$1.98]); the 2022-2025 change of $+$0.60 still
 excludes zero. Without Atlanta, the pooled change is again essentially zero ($-$0.03 [$-$0.59, $+$0.50]), and Atlanta remains the clearest
-positive case. Two metro results sharpen: Austin's late outward change now excludes zero ($+$2.11), and the full-sample Phoenix
-late decline does as well ($-$1.31) even though its city-hall interval includes zero; the flag-free check shows that Phoenix
+positive case. Two metro results sharpen: Austin's 2022-2025 outward change now excludes zero ($+$2.11), and the full-sample Phoenix
+2022-2025 decline does as well ($-$1.31) even though its city-hall interval includes zero; the flag-free check shows that Phoenix
 results rest on outer ZIP codes. Nashville keeps
 both its late increase and its pre-trend. A multi-center geometry does not reveal a broader Sun Belt Donut Effect hidden by the
 city-hall measure; it is a stricter test that leaves the mixed result intact. Because the hubs are named districts rather than

@@ -1,4 +1,4 @@
-"""Check that the numbers quoted in report/Team10_Final_Paper.tex match the saved results in outputs/tables/.
+"""Check that the numbers quoted in report/Team10_FinalPaper.tex match the saved results in outputs/tables/.
 Each check builds the quoted text from the data and looks for it in the paper (LaTeX signs and line breaks are normalized).
 
     python src/check_final_paper.py
@@ -12,7 +12,7 @@ import pandas as pd
 from config import ROOT
 
 T = ROOT / "outputs" / "tables"
-tex = (ROOT / "report" / "Team10_Final_Paper.tex").read_text()
+tex = (ROOT / "report" / "Team10_FinalPaper.tex").read_text()
 tables = " ".join(p.read_text() for p in (ROOT / "report" / "tables").glob("*.tex"))
 norm = lambda s: re.sub(r"\s+", " ", s.replace("$-$", "-").replace("$+$", "+").replace("--", "-"))
 TEXT, TABS = norm(tex), norm(tables)
